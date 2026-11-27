@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ChevronDown, Menu, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/siteData';
 import { PRIMARY_NAV_ITEMS, SITE_ROUTES } from '../data/routes';
+import { withBase } from '../utils/url';
 
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,7 +44,7 @@ export function LandingPage() {
         <div className="landing-square-logo-frame relative aspect-square w-[min(84vw,360px)] sm:w-[min(68vh,620px)] lg:w-[min(70vh,660px)] rounded-3xl p-2 sm:p-3 overflow-hidden sm:-translate-y-8">
           <div className="w-full h-full rounded-2xl overflow-hidden bg-black">
             <img
-              src={BRAND_INFO.logoSrc}
+              src={withBase(BRAND_INFO.logoSrc)}
               alt=""
               decoding="async"
               fetchPriority="high"

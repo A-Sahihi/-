@@ -1,4 +1,5 @@
 import type { SubCategory } from './siteData';
+import { buildCategoryGalleryUrl } from './routes';
 
 export interface DivisionSubType {
   id: Exclude<SubCategory, 'all'>;
@@ -207,7 +208,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'استفاده از برق تک‌فاز شهری با تابلو فرمان اینورتردار جهت استهلاک کم و حرکت نرم',
       'پیش‌بینی درب‌های لولایی ایمن با قفل الکترومکانیکی در هر توقف',
     ],
-    relatedHref: '/pages/portfolio-elevators.html?sub=residential-panoramic',
+    relatedHref: buildCategoryGalleryUrl('elevator', 'residential-panoramic'),
     relatedLabel: 'مشاهده نمونه‌کارهای مسکونی و پانوراما',
     imageSrc: '/assets/aistudio/work9_be4d4bc6.jpg',
   },
@@ -223,7 +224,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'حفاظت کامل در برابر نوسان برق و قطع فاز با رله‌های حفاظتی و کنتاکتور استاندارد',
       'کاهش محسوس صدای حرکت و مصرف بهینه برق در کارکرد روزمره',
     ],
-    relatedHref: '/pages/portfolio-elevators.html?sub=control-mechanics',
+    relatedHref: buildCategoryGalleryUrl('elevator', 'control-mechanics'),
     relatedLabel: 'مشاهده نمونه‌کارهای تابلو برق و مکانیزم',
     imageSrc: '/assets/aistudio/work26_544f26e6.jpg',
   },
@@ -239,7 +240,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'استفاده از پوشش رنگ و قطعات مقاوم در برابر باران و آفتاب در فضاهای باز',
       'تست کامل بارگذاری و توقف اضطراری پیش از تحویل به خانواده یا مدیریت ساختمان',
     ],
-    relatedHref: '/pages/portfolio-elevators.html?sub=accessibility-stair',
+    relatedHref: buildCategoryGalleryUrl('elevator', 'accessibility-stair'),
     relatedLabel: 'مشاهده نمونه‌کارهای معلول‌بر و پله‌پیما',
     imageSrc: '/assets/aistudio/work14_96ae78ff.jpg',
   },
@@ -255,7 +256,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'استفاده از پوشش محافظ در برابر رطوبت و آفتاب برای سقف تراس و ایوان',
       'هماهنگی رنگ و بافت چوب در سقف، قاب‌بندی درها، دیوارپوش و قفسه‌بندی‌ها',
     ],
-    relatedHref: '/pages/portfolio-wood.html',
+    relatedHref: buildCategoryGalleryUrl('wood'),
     relatedLabel: 'مشاهده نمونه‌کارهای دکوراسیون چوبی',
     imageSrc: '/assets/aistudio/wood1_07b24865.JPG',
   },

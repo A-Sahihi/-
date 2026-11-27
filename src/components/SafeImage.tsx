@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { withBase } from '../utils/url';
 
 interface SafeImageProps {
   src: string;
@@ -35,7 +36,7 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={withBase(src)}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"

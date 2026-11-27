@@ -35,6 +35,7 @@ import {
   resolveInitialContactContext,
   resolveProjectById,
 } from './navigation';
+import { getBasePath, withBase } from './url';
 
 test('all referenced brand and portfolio image assets exist in public/assets/aistudio', () => {
   const logoPath = path.resolve(
@@ -364,6 +365,73 @@ test('no unprofessional item counts or phone-line counts appear in HTML pages or
   };
   scanSrc(path.resolve(process.cwd(), 'src'));
 });
+
+test('withBase and getBasePath resolve GitHub Pages subpath "/-/" and dev root "/" accurately', () => {
+  assert.equal(getBasePath('/'), '/');
+  assert.equal(getBasePath('/-/'), '/-/');
+  assert.equal(getBasePath('/-'), '/-/');
+  assert.equal(getBasePath('-'), '/-/');
+
+  assert.equal(withBase('/home.html', '/'), '/home.html');
+  assert.equal(withBase('/home.html', '/-/'), '/-/home.html');
+  assert.equal(
+    withBase('/pages/elevators.html', '/-/'),
+    '/-/pages/elevators.html'
+  );
+  assert.equal(
+    withBase('/assets/aistudio/photo_c3db0b6b.jpg', '/-/'),
+    '/-/assets/aistudio/photo_c3db0b6b.jpg'
+  );
+  // Avoid double-prefixing
+  assert.equal(withBase('/-/home.html', '/-/'), '/-/home.html');
+  // Preserve external, hash, tel, and sms links untouched
+  assert.equal(withBase('tel:09123456789', '/-/'), 'tel:09123456789');
+  assert.equal(withBase('https://example.com', '/-/'), 'https://example.com');
+  assert.equal(withBase('#top', '/-/'), '#top');
+});
+
+test('GitHub Pages deployment configuration builds dist with "/-/" base and has no duplicate artifact uploads', () => {
+  const viteConfig = fs.readFileSync(
+    path.resolve(process.cwd(), 'vite.config.ts'),
+    'utf8'
+  );
+  assert.match(
+    viteConfig,
+    /base:\s*command\s*===\s*['"]build['"]\s*\?\s*['"]\/-\/['"]\s*:\s*['"]\/['"]/,
+    'vite.config.ts must configure base "/-/" for production build'
+  );
+
+  const nojekyllPath = path.resolve(process.cwd(), 'public/.nojekyll');
+  assert.equal(fs.existsSync(nojekyllPath), true, 'Missing public/.nojekyll');
+
+  const workflowDir = path.resolve(process.cwd(), '.github/workflows');
+  const workflowFiles = fs
+    .readdirSync(workflowDir)
+    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'));
+  assert.equal(
+    workflowFiles.length,
+    1,
+    `Expected exactly 1 GitHub Pages workflow file, found: ${workflowFiles.join(', ')}`
+  );
+
+  const workflow = fs.readFileSync(
+    path.join(workflowDir, workflowFiles[0]),
+    'utf8'
+  );
+  assert.match(workflow, /npm run build/, 'Workflow must execute npm run build');
+  assert.match(
+    workflow,
+    /path:\s*\.\/dist/,
+    'Workflow must upload only ./dist directory'
+  );
+  const uploadMatches = workflow.match(/actions\/upload-pages-artifact/g) ?? [];
+  assert.equal(
+    uploadMatches.length,
+    1,
+    'Workflow must call actions/upload-pages-artifact exactly once'
+  );
+});
+
 
 
 

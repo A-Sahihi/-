@@ -1,3 +1,5 @@
+import { withBase } from '../utils/url';
+
 export type PageId =
   | 'home'
   | 'overview'
@@ -23,84 +25,84 @@ export interface RouteMeta {
 export const SITE_ROUTES: Record<PageId, RouteMeta> = {
   home: {
     id: 'home',
-    path: '/index.html',
+    path: withBase('/index.html'),
     file: 'index.html',
     label: 'صفحه اصلی',
     navGroup: 'home',
   },
   overview: {
     id: 'overview',
-    path: '/home.html',
+    path: withBase('/home.html'),
     file: 'home.html',
     label: 'نمای کلی و پروژه‌ها',
     navGroup: 'overview',
   },
   about: {
     id: 'about',
-    path: '/about.html',
+    path: withBase('/about.html'),
     file: 'about.html',
     label: 'درباره ما',
     navGroup: 'about',
   },
   services: {
     id: 'services',
-    path: '/services.html',
+    path: withBase('/services.html'),
     file: 'services.html',
     label: 'خدمات ما',
     navGroup: 'services',
   },
   elevators: {
     id: 'elevators',
-    path: '/pages/elevators.html',
+    path: withBase('/pages/elevators.html'),
     file: 'pages/elevators.html',
     label: 'بالابر و آسانسور',
     navGroup: 'services',
   },
   'wood-decor': {
     id: 'wood-decor',
-    path: '/pages/wood-decor.html',
+    path: withBase('/pages/wood-decor.html'),
     file: 'pages/wood-decor.html',
     label: 'دکوراسیون چوبی و MDF',
     navGroup: 'services',
   },
   portfolio: {
     id: 'portfolio',
-    path: '/portfolio.html',
+    path: withBase('/portfolio.html'),
     file: 'portfolio.html',
     label: 'نمونه‌کارها',
     navGroup: 'portfolio',
   },
   'portfolio-elevators': {
     id: 'portfolio-elevators',
-    path: '/pages/portfolio-elevators.html',
+    path: withBase('/pages/portfolio-elevators.html'),
     file: 'pages/portfolio-elevators.html',
     label: 'نمونه‌کارهای بالابر',
     navGroup: 'portfolio',
   },
   'portfolio-wood': {
     id: 'portfolio-wood',
-    path: '/pages/portfolio-wood.html',
+    path: withBase('/pages/portfolio-wood.html'),
     file: 'pages/portfolio-wood.html',
     label: 'نمونه‌کارهای دکوراسیون چوبی',
     navGroup: 'portfolio',
   },
   project: {
     id: 'project',
-    path: '/pages/project.html',
+    path: withBase('/pages/project.html'),
     file: 'pages/project.html',
     label: 'جزئیات پروژه',
     navGroup: 'portfolio',
   },
   guides: {
     id: 'guides',
-    path: '/pages/guides.html',
+    path: withBase('/pages/guides.html'),
     file: 'pages/guides.html',
     label: 'راهنمای فنی',
     navGroup: 'guides',
   },
   contact: {
     id: 'contact',
-    path: '/contact.html',
+    path: withBase('/contact.html'),
     file: 'contact.html',
     label: 'تماس با ما',
     navGroup: 'contact',
