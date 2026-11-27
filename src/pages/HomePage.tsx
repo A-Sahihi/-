@@ -17,7 +17,6 @@ const SPECIALIZED_DIVISIONS = [
     title: 'بالابر و آسانسور',
     summary:
       'طراحی، ساخت و نصب بالابرهای مسکونی، منازل بدون آسانسور، پانوراما، صنعتی، تجاری و معلول‌بر با حرکت نرم و اشغال حداقل فضا.',
-    countLabel: '۳۹ نمونه‌کار اجراشده',
     image: '/assets/aistudio/work18_c2c6a4d8.JPG',
     imageAlt: 'بالابر شیشه‌ای پانوراما مسکونی اجراشده توسط گروه صنعتی ایران شرق',
     portfolioHref: SITE_ROUTES['portfolio-elevators'].path,
@@ -32,7 +31,6 @@ const SPECIALIZED_DIVISIONS = [
     title: 'دکوراسیون چوبی و MDF',
     summary:
       'اجرای سقف‌های چوبی با نورپردازی مخفی، تیرهای دکوراتیو، دیوارپوش، کابینت آشپزخانه و کمدهای ریلی MDF برای منازل، دفاتر و فروشگاه‌ها.',
-    countLabel: '۱۲ نمونه‌کار اجراشده',
     image: '/assets/aistudio/wood6_56ed0aae.JPG',
     imageAlt: 'سقف چوبی و دکوراسیون داخلی اجراشده توسط گروه صنعتی ایران شرق',
     portfolioHref: SITE_ROUTES['portfolio-wood'].path,
@@ -196,14 +194,9 @@ export function HomePage() {
                       </a>
 
                       <div className="p-6 sm:p-7 space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-xs text-[#CCCCCC]">
-                          <span className="font-bold text-[#D4AF37] tabular-persian">
-                            واحد {division.index}
-                          </span>
-                          <span className="tabular-persian text-neutral-400">
-                            {division.countLabel}
-                          </span>
-                        </div>
+                        <span className="block text-xs font-bold text-[#D4AF37] tabular-persian">
+                          واحد {division.index}
+                        </span>
 
                         <h3 className="text-lg sm:text-xl font-bold text-[#F5F5F5]">
                           <a
@@ -259,7 +252,7 @@ export function HomePage() {
                   href={SITE_ROUTES.portfolio.path}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#E5C76B] hover:text-[#D4AF37] transition-colors whitespace-nowrap self-start sm:self-auto"
                 >
-                  <span>مشاهده تمام ۵۱ نمونه‌کار</span>
+                  <span>مشاهده همه نمونه‌کارها</span>
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>

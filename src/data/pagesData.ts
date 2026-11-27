@@ -256,7 +256,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'هماهنگی رنگ و بافت چوب در سقف، قاب‌بندی درها، دیوارپوش و قفسه‌بندی‌ها',
     ],
     relatedHref: '/pages/portfolio-wood.html',
-    relatedLabel: 'مشاهده ۱۲ نمونه‌کار دکوراسیون چوبی',
+    relatedLabel: 'مشاهده نمونه‌کارهای دکوراسیون چوبی',
     imageSrc: '/assets/aistudio/wood1_07b24865.JPG',
   },
 ];

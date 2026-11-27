@@ -11,8 +11,7 @@ import {
   buildContactUrl,
   buildProjectUrl,
 } from '../data/routes';
-import { filterPortfolioItems, getCategoryCounts } from '../utils/portfolioLogic';
-import { toPersianDigits } from '../utils/persian';
+import { filterPortfolioItems } from '../utils/portfolioLogic';
 import { PageLayout } from '../components/PageLayout';
 import { PageHeader } from '../components/PageHeader';
 import { SafeImage } from '../components/SafeImage';
@@ -43,7 +42,6 @@ const WOOD_SUBS: Exclude<SubCategory, 'all'>[] = [
 
 export function PortfolioAllPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const counts = useMemo(() => getCategoryCounts(PORTFOLIO_ITEMS), []);
 
   const searchResults = useMemo(() => {
     if (searchQuery.trim().length === 0) return [];
@@ -60,9 +58,9 @@ export function PortfolioAllPage() {
         <>
           <PageHeader
             breadcrumbs={[{ label: 'نمونه‌کارها' }]}
-            eyebrow={`پروژه‌های انجام‌شده توسط گروه صنعتی ایران شرق · ${toPersianDigits(counts.all)} پروژه واقعی`}
+            eyebrow="پروژه‌های انجام‌شده توسط گروه صنعتی ایران شرق"
             title="نمونه‌کارهای ما"
-            description="پروژه‌های اجراشده در دو گالری کاملاً مجزا دسته‌بندی شده‌اند. دسته‌بندی مورد نظر را انتخاب کنید یا در میان همه ۵۱ پروژه جست‌وجو کنید."
+            description="پروژه‌های اجراشده در دو گالری کاملاً مجزا دسته‌بندی شده‌اند. دسته‌بندی مورد نظر را انتخاب کنید یا در میان پروژه‌ها جست‌وجو کنید."
             actions={
               <a
                 href={buildContactUrl({ service: 'assessment' })}
@@ -104,17 +102,14 @@ export function PortfolioAllPage() {
                     </div>
 
                     <div className="p-6 sm:p-8 space-y-4">
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-neutral-400">بخش اول · بالابر و آسانسور</span>
-                        <span className="text-[#E5C76B] tabular-persian">
-                          {toPersianDigits(counts.elevator)} پروژه مستند
-                        </span>
-                      </div>
+                      <p className="text-xs font-medium text-[#E5C76B]">
+                        بالابر و آسانسور
+                      </p>
                       <h2 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">
                         نمونه‌کارهای بالابر و آسانسور
                       </h2>
                       <p className="text-sm text-[#CCCCCC] leading-[1.85]">
-                        مجموعه کامل ۳۹ تصویر واقعی از بالابرهای مسکونی و پانوراما، منازل فاقد آسانسور، بالابرهای صنعتی و هیدرولیک، معلول‌بر پله‌پیما و تابلو برق‌های اینورتردار.
+                        مجموعه کامل تصاویر واقعی از بالابرهای مسکونی و پانوراما، منازل فاقد آسانسور، بالابرهای صنعتی و هیدرولیک، معلول‌بر پله‌پیما و تابلو برق‌های اینورتردار.
                       </p>
 
                       {/* Clean Inline Sub-Category Deep Links */}
@@ -137,7 +132,7 @@ export function PortfolioAllPage() {
                       href={SITE_ROUTES['portfolio-elevators'].path}
                       className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#263b50] hover:bg-[#314c68] text-[#F5F5F5] text-sm sm:text-base font-bold transition-colors"
                     >
-                      <span>ورود به گالری بالابرها ({toPersianDigits(counts.elevator)} تصویر)</span>
+                      <span>ورود به گالری بالابرها</span>
                       <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
@@ -169,17 +164,14 @@ export function PortfolioAllPage() {
                     </div>
 
                     <div className="p-6 sm:p-8 space-y-4">
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-neutral-400">بخش دوم · چوب و MDF</span>
-                        <span className="text-[#E5C76B] tabular-persian">
-                          {toPersianDigits(counts.wood)} پروژه مستند
-                        </span>
-                      </div>
+                      <p className="text-xs font-medium text-[#E5C76B]">
+                        دکوراسیون چوبی و MDF
+                      </p>
                       <h2 className="text-xl sm:text-2xl font-bold text-[#F5F5F5]">
                         نمونه‌کارهای دکوراسیون چوبی و MDF
                       </h2>
                       <p className="text-sm text-[#CCCCCC] leading-[1.85]">
-                        مجموعه کامل ۱۲ تصویر واقعی از سقف‌های چوبی و تیرهای دکوراتیو با نورپردازی مخفی، دیوارپوش، سقف تراس و کابینت و کمدهای ریلی MDF سفارشی.
+                        مجموعه کامل تصاویر واقعی از سقف‌های چوبی و تیرهای دکوراتیو با نورپردازی مخفی، دیوارپوش، سقف تراس و کابینت و کمدهای ریلی MDF سفارشی.
                       </p>
 
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-neutral-800">
@@ -201,7 +193,7 @@ export function PortfolioAllPage() {
                       href={SITE_ROUTES['portfolio-wood'].path}
                       className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#755238] hover:bg-[#8d6445] text-[#F5F5F5] text-sm sm:text-base font-bold transition-colors"
                     >
-                      <span>ورود به گالری دکوراسیون چوبی ({toPersianDigits(counts.wood)} تصویر)</span>
+                      <span>ورود به گالری دکوراسیون چوبی</span>
                       <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
@@ -213,7 +205,7 @@ export function PortfolioAllPage() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <h2 className="text-base sm:text-lg font-bold text-[#F5F5F5]">
-                      جست‌وجوی سریع در میان همه ۵۱ پروژه
+                      جست‌وجوی سریع در میان پروژه‌ها
                     </h2>
                     <p className="text-xs sm:text-sm text-[#CCCCCC]">
                       عبارت مورد نظر مانند «پانوراما»، «معلول‌بر»، «اینورتر»، «سقف» یا «کابینت» را وارد کنید.
@@ -255,9 +247,9 @@ export function PortfolioAllPage() {
                   <div className="space-y-4">
                     <p
                       data-testid="hub-search-count"
-                      className="text-xs sm:text-sm text-[#CCCCCC] tabular-persian"
+                      className="text-xs sm:text-sm text-[#CCCCCC]"
                     >
-                      {toPersianDigits(searchResults.length)} نتیجه مرتبط پیدا شد
+                      {searchResults.length > 0 ? 'نتایج جست‌وجو' : 'نتیجه‌ای یافت نشد'}
                     </p>
 
                     {searchResults.length === 0 ? (

@@ -14,7 +14,7 @@ export function PortfolioWoodPage() {
               { label: 'نمونه‌کارها', href: SITE_ROUTES.portfolio.path },
               { label: 'دکوراسیون چوبی و MDF' },
             ]}
-            eyebrow="گالری تخصصی چوب و MDF · ۱۲ پروژه واقعی"
+            eyebrow="گالری تخصصی چوب و MDF"
             title="نمونه‌کارهای دکوراسیون داخلی چوبی، سقف چوبی و کمد MDF"
             description="مجموعه پروژه‌های اجراشده در بخش سقف‌های کاذب و شیب‌دار چوبی با نورپردازی مخفی، دیوارپوش، سقف تراس و کابینت و کمدهای ریلی MDF سفارشی."
             actions={

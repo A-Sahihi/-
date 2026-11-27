@@ -313,5 +313,58 @@ test('contact name uses Jamshidi only (zero Ali-Asghar) and all 3 uploaded phone
   scanSrc(path.resolve(process.cwd(), 'src'));
 });
 
+test('no unprofessional item counts or phone-line counts appear in HTML pages or UI source code', () => {
+  const forbiddenPatterns = [
+    '۵۱ نمونه‌کار',
+    '۵۱ پروژه',
+    '۳۹ نمونه‌کار',
+    '۳۹ پروژه',
+    '۳۹ تصویر',
+    '۱۲ نمونه‌کار',
+    '۱۲ پروژه',
+    '۱۲ تصویر',
+    '(۵۱',
+    '(۳۹)',
+    '(۱۲)',
+    '۳ شماره',
+    'سه شماره',
+    'مورد باقی‌مانده',
+  ];
+
+  for (const route of Object.values(SITE_ROUTES)) {
+    const html = fs.readFileSync(path.resolve(process.cwd(), route.file), 'utf8');
+    for (const pattern of forbiddenPatterns) {
+      assert.equal(
+        html.includes(pattern),
+        false,
+        `Found forbidden count "${pattern}" in ${route.file}`
+      );
+    }
+  }
+
+  const scanSrc = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        scanSrc(fullPath);
+      } else if (
+        (entry.name.endsWith('.tsx') || entry.name.endsWith('.ts')) &&
+        !entry.name.endsWith('.test.ts')
+      ) {
+        const code = fs.readFileSync(fullPath, 'utf8');
+        for (const pattern of forbiddenPatterns) {
+          assert.equal(
+            code.includes(pattern),
+            false,
+            `Found forbidden count "${pattern}" in ${fullPath}`
+          );
+        }
+      }
+    }
+  };
+  scanSrc(path.resolve(process.cwd(), 'src'));
+});
+
+
 
 

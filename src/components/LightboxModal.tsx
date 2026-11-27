@@ -8,7 +8,6 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { PortfolioItem } from '../data/siteData';
-import { toPersianDigits } from '../utils/persian';
 import { SafeImage } from './SafeImage';
 
 interface LightboxModalProps {
@@ -73,15 +72,15 @@ export function LightboxModal({
         className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-[#0B0B0B]/95"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 text-xs sm:text-sm text-[#CCCCCC] tabular-persian">
+        <div className="flex items-center gap-3 text-xs sm:text-sm text-[#CCCCCC]">
           <span className="font-semibold text-[#E5C76B]">
-            {toPersianDigits(currentIndex + 1)} از {toPersianDigits(items.length)}
+            {activeItem.category === 'elevator' ? 'بالابر و آسانسور' : 'دکوراسیون چوبی'}
           </span>
           <span aria-hidden="true" className="text-neutral-600">
             ·
           </span>
-          <span className="text-neutral-400">
-            {activeItem.category === 'elevator' ? 'بالابر و آسانسور' : 'دکوراسیون چوبی'}
+          <span className="text-neutral-400 truncate max-w-[180px] sm:max-w-none">
+            {activeItem.subCategoryLabel}
           </span>
           <span aria-hidden="true" className="hidden sm:inline text-neutral-600">
             ·

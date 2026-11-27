@@ -1,14 +1,10 @@
 import { ArrowLeft, Check } from 'lucide-react';
-import { PORTFOLIO_ITEMS } from '../data/siteData';
 import { WOOD_SPACES, WOOD_SUBTYPES } from '../data/pagesData';
 import { SITE_ROUTES, buildCategoryGalleryUrl } from '../data/routes';
-import { toPersianDigits } from '../utils/persian';
 import { PageLayout } from '../components/PageLayout';
 import { PageHeader } from '../components/PageHeader';
 import { ConsultationBanner } from '../components/ConsultationBanner';
 import { SafeImage } from '../components/SafeImage';
-
-const WOOD_ITEMS = PORTFOLIO_ITEMS.filter((item) => item.category === 'wood');
 
 export function WoodDecorPage() {
   return (
@@ -20,7 +16,7 @@ export function WoodDecorPage() {
               { label: 'خدمات ما', href: SITE_ROUTES.services.path },
               { label: 'دکوراسیون چوبی و MDF' },
             ]}
-            eyebrow="واحد تخصصی دکوراسیون چوبی و MDF · ۱۲ پروژه مستند"
+            eyebrow="واحد تخصصی دکوراسیون چوبی و MDF"
             title="طراحی و اجرای دکوراسیون داخلی چوبی و مصنوعات MDF"
             description="اجرای سقف‌های کاذب چوبی با نورپردازی مخفی، تیرهای دکوراتیو، دیوارپوش، سقف تراس و ساخت سفارشی کابینت و کمدهای ریلی MDF برای منازل، ساختمان‌های اداری و فروشگاه‌ها."
             actions={
@@ -28,7 +24,7 @@ export function WoodDecorPage() {
                 href={SITE_ROUTES['portfolio-wood'].path}
                 className="btn-gold-gradient inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap"
               >
-                <span>مشاهده ۱۲ نمونه‌کار چوبی</span>
+                <span>مشاهده نمونه‌کارهای چوبی</span>
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </a>
             }
@@ -47,32 +43,24 @@ export function WoodDecorPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {WOOD_SUBTYPES.map((sub) => {
-                  const count = WOOD_ITEMS.filter(
-                    (i) => i.subCategory === sub.id
-                  ).length;
+                {WOOD_SUBTYPES.map((sub) => (
+                  <article
+                    key={sub.id}
+                    className="rounded-2xl border border-neutral-800 bg-[#171717] overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="h-60 sm:h-72 bg-black overflow-hidden border-b border-neutral-800">
+                        <SafeImage
+                          src={sub.sampleImage}
+                          alt={sub.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
 
-                  return (
-                    <article
-                      key={sub.id}
-                      className="rounded-2xl border border-neutral-800 bg-[#171717] overflow-hidden flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="h-60 sm:h-72 bg-black overflow-hidden border-b border-neutral-800">
-                          <SafeImage
-                            src={sub.sampleImage}
-                            alt={sub.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-
-                        <div className="p-6 sm:p-8 space-y-3.5">
-                          <p className="text-xs font-medium text-[#D4AF37] tabular-persian">
-                            {toPersianDigits(count)} نمونه‌کار اجراشده
-                          </p>
-                          <h3 className="text-xl font-bold text-[#F5F5F5] leading-snug">
-                            {sub.title}
-                          </h3>
+                      <div className="p-6 sm:p-8 space-y-3.5">
+                        <h3 className="text-xl font-bold text-[#F5F5F5] leading-snug">
+                          {sub.title}
+                        </h3>
                           <p className="text-sm sm:text-base text-[#CCCCCC] leading-[1.85]">
                             {sub.summary}
                           </p>
@@ -101,10 +89,9 @@ export function WoodDecorPage() {
                           <span>مشاهده نمونه‌کارهای این زیرشاخه</span>
                           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         </a>
-                      </div>
-                    </article>
-                  );
-                })}
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </section>

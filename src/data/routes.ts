@@ -157,19 +157,19 @@ export const PRIMARY_NAV_ITEMS: NavItemConfig[] = [
     children: [
       {
         id: 'portfolio',
-        label: 'گالری جامع (۵۱ پروژه)',
+        label: 'گالری جامع نمونه‌کارها',
         description: 'جست‌وجو و مرور تمامی پروژه‌های اجراشده',
         href: SITE_ROUTES.portfolio.path,
       },
       {
         id: 'portfolio-elevators',
-        label: 'نمونه‌کارهای بالابر (۳۹)',
+        label: 'نمونه‌کارهای بالابر',
         description: 'پانوراما، کارگاهی، معلول‌بر و تابلو فرمان',
         href: SITE_ROUTES['portfolio-elevators'].path,
       },
       {
         id: 'portfolio-wood',
-        label: 'نمونه‌کارهای چوبی (۱۲)',
+        label: 'نمونه‌کارهای چوبی',
         description: 'سقف چوبی، نورپردازی مخفی و کمد MDF',
         href: SITE_ROUTES['portfolio-wood'].path,
       },

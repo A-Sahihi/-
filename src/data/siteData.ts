@@ -53,15 +53,15 @@ export const BRAND_INFO = {
 
 // All 3 contact phone numbers uploaded by the user in the original project HTML
 export const PHONE_NUMBERS: PhoneEntry[] = [
-  { id: 'phone-1', label: 'شماره اول (مشاوره و کارشناسی)', number: '09123456789' },
-  { id: 'phone-2', label: 'شماره دوم (فروش و هماهنگی اجرا)', number: '09351234567' },
-  { id: 'phone-3', label: 'شماره سوم (پشتیبانی و پیگیری)', number: '09901234567' },
+  { id: 'phone-1', label: 'مشاوره و کارشناسی', number: '09123456789' },
+  { id: 'phone-2', label: 'فروش و هماهنگی اجرا', number: '09351234567' },
+  { id: 'phone-3', label: 'پشتیبانی و پیگیری', number: '09901234567' },
 ];
 
 export const HERO_HIGHLIGHTS = [
   {
-    value: '۵۱ نمونه‌کار',
-    label: 'پروژه‌های واقعی و مستند در بخش بالابر و چوب',
+    value: 'پروژه‌های مستند',
+    label: 'نمونه‌کارهای واقعی و اجراشده در بخش بالابر و چوب',
   },
   {
     value: 'کارشناسی رایگان',
@@ -96,7 +96,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       '/assets/aistudio/work20_75c293a2.jpg',
       '/assets/aistudio/work38_36035286.jpg',
     ],
-    ctaLabel: 'مشاهده ۳۹ نمونه‌کار بالابر',
+    ctaLabel: 'مشاهده نمونه‌کارهای بالابر',
   },
   {
     id: 'wood',
@@ -116,7 +116,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       '/assets/aistudio/wood1_07b24865.JPG',
       '/assets/aistudio/wood7_72b1333a.JPG',
     ],
-    ctaLabel: 'مشاهده ۱۲ نمونه‌کار دکوراسیون چوبی',
+    ctaLabel: 'مشاهده نمونه‌کارهای دکوراسیون چوبی',
   },
 ];
 

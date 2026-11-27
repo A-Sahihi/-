@@ -44,7 +44,7 @@ export function AboutPage() {
                 href={SITE_ROUTES.portfolio.path}
                 className="btn-gold-gradient inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap"
               >
-                <span>مشاهده ۵۱ پروژه واقعی</span>
+                <span>مشاهده نمونه‌کارها</span>
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </a>
             }
@@ -91,7 +91,7 @@ export function AboutPage() {
                     className="btn-gold-gradient inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
                   >
                     <Phone className="w-4 h-4" aria-hidden="true" />
-                    <span>تماس مستقیم (۳ شماره ارتباطی)</span>
+                    <span>تماس مستقیم</span>
                   </button>
                   <a
                     href={SITE_ROUTES.services.path}

@@ -19,7 +19,7 @@ import {
   type ContactValidationErrors,
   type SavedInquiry,
 } from '../utils/contactValidation';
-import { formatPhoneDisplay, toPersianDigits } from '../utils/persian';
+import { formatPhoneDisplay } from '../utils/persian';
 
 interface ContactSectionProps {
   referencedProject: PortfolioItem | null;
@@ -251,7 +251,7 @@ export function ContactSection({
             {savedInquiries.length > 0 && (
               <div className="p-6 rounded-2xl border border-neutral-800 bg-[#171717] space-y-4">
                 <h3 className="text-sm font-bold text-[#F5F5F5]">
-                  درخواست‌های ثبت‌شده شما ({toPersianDigits(savedInquiries.length)})
+                  درخواست‌های ثبت‌شده شما
                 </h3>
                 <ul className="divide-y divide-neutral-800" data-testid="saved-inquiries-list">
                   {savedInquiries.map((item) => {

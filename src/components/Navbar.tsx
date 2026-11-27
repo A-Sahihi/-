@@ -356,7 +356,7 @@ export function Navbar({ activePage, onOpenPhoneModal }: NavbarProps) {
                 className="btn-gold-gradient w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-xl text-sm font-bold cursor-pointer"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>تماس مستقیم (۳ شماره تماس)</span>
+                <span>تماس مستقیم</span>
               </button>
               <a
                 href={buildContactUrl({ service: 'assessment' })}

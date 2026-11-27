@@ -8,11 +8,9 @@ import {
   type SubCategory,
 } from '../data/siteData';
 import { SITE_ROUTES, buildProjectUrl } from '../data/routes';
-import { toPersianDigits } from '../utils/persian';
 import {
   filterPortfolioItems,
   getAvailableSubCategories,
-  getCategoryCounts,
 } from '../utils/portfolioLogic';
 import { parseSubCategoryParam } from '../utils/navigation';
 import { SafeImage } from './SafeImage';
@@ -30,7 +28,6 @@ export function PortfolioSection({
   onOpenLightbox,
   initialSubCategory,
 }: PortfolioSectionProps) {
-  const counts = useMemo(() => getCategoryCounts(PORTFOLIO_ITEMS), []);
   const subCategories = useMemo(
     () => getAvailableSubCategories(pageCategory),
     [pageCategory]
@@ -86,25 +83,21 @@ export function PortfolioSection({
   const categoryPageLinks: {
     id: MainCategory;
     label: string;
-    count: number;
     href: string;
   }[] = [
     {
       id: 'all',
       label: 'دسته‌بندی‌ها',
-      count: counts.all,
       href: SITE_ROUTES.portfolio.path,
     },
     {
       id: 'elevator',
       label: 'بالابر و آسانسور',
-      count: counts.elevator,
       href: SITE_ROUTES['portfolio-elevators'].path,
     },
     {
       id: 'wood',
       label: 'دکوراسیون چوبی و MDF',
-      count: counts.wood,
       href: SITE_ROUTES['portfolio-wood'].path,
     },
   ];
@@ -125,13 +118,13 @@ export function PortfolioSection({
                   key={link.id}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex-1 sm:flex-none inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap tabular-persian ${
+                  className={`flex-1 sm:flex-none inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-[#D4AF37] text-[#0B0B0B] font-bold'
                       : 'text-[#CCCCCC] hover:text-[#F5F5F5] hover:bg-neutral-800/70'
                   }`}
                 >
-                  {link.label} ({toPersianDigits(link.count)})
+                  {link.label}
                 </a>
               );
             })}
@@ -199,13 +192,9 @@ export function PortfolioSection({
           </div>
         )}
 
-        {/* Results Count Line */}
-        <div className="flex items-center justify-between text-xs sm:text-sm text-[#CCCCCC]">
-          <p className="tabular-persian" data-testid="portfolio-count">
-            نمایش {toPersianDigits(visibleItems.length)} از{' '}
-            {toPersianDigits(filteredItems.length)} نمونه‌کار
-          </p>
-          {(activeSubCategory !== 'all' || searchQuery.trim().length > 0) && (
+        {/* Reset Filters Action when Active */}
+        {(activeSubCategory !== 'all' || searchQuery.trim().length > 0) && (
+          <div className="flex items-center justify-end text-xs sm:text-sm">
             <button
               type="button"
               onClick={handleResetFilters}
@@ -213,8 +202,8 @@ export function PortfolioSection({
             >
               بازنشانی فیلترها
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Gallery Grid or Empty State */}
         {filteredItems.length === 0 ? (
@@ -296,16 +285,16 @@ export function PortfolioSection({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + 12)}
-                  className="btn-gold-gradient inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap cursor-pointer tabular-persian"
+                  className="btn-gold-gradient inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap cursor-pointer"
                 >
-                  نمایش نمونه‌کارهای بیشتر ({toPersianDigits(remainingCount)} مورد باقی‌مانده)
+                  نمایش نمونه‌کارهای بیشتر
                 </button>
                 <button
                   type="button"
                   onClick={() => setVisibleCount(filteredItems.length)}
-                  className="inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-xl border border-neutral-800 hover:border-neutral-700 bg-[#171717] text-[#CCCCCC] hover:text-[#E5C76B] text-sm font-medium transition-colors whitespace-nowrap cursor-pointer tabular-persian"
+                  className="inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-xl border border-neutral-800 hover:border-neutral-700 bg-[#171717] text-[#CCCCCC] hover:text-[#E5C76B] text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  نمایش همه ({toPersianDigits(filteredItems.length)})
+                  نمایش همه نمونه‌کارها
                 </button>
               </div>
             )}

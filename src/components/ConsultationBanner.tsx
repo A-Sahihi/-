@@ -46,7 +46,7 @@ export function ConsultationBanner({
               className="inline-flex items-center gap-2 min-h-[46px] px-4 py-2 rounded-xl border border-neutral-700 hover:border-[#D4AF37]/70 bg-[#0B0B0B] text-sm font-semibold text-[#F5F5F5] hover:text-[#E5C76B] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
-              <span>مشاهده ۳ شماره تماس</span>
+              <span>شماره‌های تماس مستقیم</span>
             </button>
           ) : (
             primaryPhone && (

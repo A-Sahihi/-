@@ -108,7 +108,7 @@ export function Footer() {
                   href={SITE_ROUTES.portfolio.path}
                   className="hover:text-[#E5C76B] transition-colors"
                 >
-                  همه نمونه‌کارها (۵۱ پروژه)
+                  همه نمونه‌کارها
                 </a>
               </li>
               <li>
@@ -116,7 +116,7 @@ export function Footer() {
                   href={SITE_ROUTES['portfolio-elevators'].path}
                   className="hover:text-[#E5C76B] transition-colors"
                 >
-                  گالری بالابرها (۳۹)
+                  گالری بالابرها
                 </a>
               </li>
               <li>
@@ -124,7 +124,7 @@ export function Footer() {
                   href={SITE_ROUTES['portfolio-wood'].path}
                   className="hover:text-[#E5C76B] transition-colors"
                 >
-                  گالری دکوراسیون چوبی (۱۲)
+                  گالری دکوراسیون چوبی
                 </a>
               </li>
             </ul>
