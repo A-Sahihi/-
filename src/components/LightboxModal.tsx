@@ -159,6 +159,8 @@ export function LightboxModal({
             src={activeItem.src}
             alt={activeItem.title}
             loading="eager"
+            width={1200}
+            height={900}
             className={`rounded-xl border border-neutral-800 bg-black transition-transform duration-200 ${
               isZoomed
                 ? 'max-h-none max-w-none w-auto h-auto scale-100 sm:scale-125 cursor-zoom-out'
@@ -174,13 +176,10 @@ export function LightboxModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div>
             <h3 className="text-base sm:text-lg font-bold text-[#F5F5F5]">
               {activeItem.title}
             </h3>
-            <p className="text-xs sm:text-sm text-[#CCCCCC]">
-              {activeItem.description}
-            </p>
           </div>
 
           <button

@@ -9,12 +9,7 @@ export function ServicesPage() {
     <PageLayout activePage="services">
       {({ openPhoneModal }) => (
         <>
-          <PageHeader
-            breadcrumbs={[{ label: 'خدمات ما' }]}
-            eyebrow="خدمات تخصصی گروه صنعتی ایران شرق"
-            title="طراحی، ساخت و نصب بالابرهای آسانسوری و دکوراسیون داخلی چوبی"
-            description="هر یک از دو واحد تخصصی ما دارای صفحه اختصاصی، مشخصات فنی و گالری مستقل نمونه‌کار است. بخش مورد نظر خود را برای بررسی جزئیات بیشتر انتخاب کنید."
-          />
+          <PageHeader breadcrumbs={[{ label: 'خدمات ما' }]} />
 
           <ServicesSection showHeader={false} showProcess={false} />
 

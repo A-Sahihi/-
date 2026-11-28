@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Phone } from 'lucide-react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { type PortfolioItem } from '../data/siteData';
 import { buildContactUrl, type PageId } from '../data/routes';
 import { getNextLightboxIndex } from '../utils/portfolioLogic';
@@ -18,20 +17,10 @@ interface PageLayoutProps {
 
 export function PageLayout({ activePage, children }: PageLayoutProps) {
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
-  const [showFloatingCall, setShowFloatingCall] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     items: PortfolioItem[];
     index: number;
   }>({ items: [], index: -1 });
-
-  useEffect(() => {
-    const onScroll = () => {
-      setShowFloatingCall(window.scrollY > 180);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const openPhoneModal = useCallback(() => setPhoneModalOpen(true), []);
 
@@ -62,19 +51,13 @@ export function PageLayout({ activePage, children }: PageLayoutProps) {
         {children({ openPhoneModal, openLightbox })}
       </main>
 
-      <Footer />
-
-      {/* Compact Unobtrusive Mobile-Only Floating Call Button (opens all 3 contact numbers) */}
-      {showFloatingCall && (
-        <button
-          type="button"
-          onClick={openPhoneModal}
-          aria-label="مشاهده شماره‌های تماس گروه صنعتی ایران شرق"
-          className="lg:hidden fixed bottom-4 left-4 z-30 btn-gold-gradient inline-flex items-center justify-center w-12 h-12 rounded-full shadow-2xl ring-1 ring-black/20 cursor-pointer"
-        >
-          <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
-        </button>
-      )}
+      <Footer
+        hideContactHub={
+          activePage === 'contact' ||
+          activePage === 'services' ||
+          activePage === 'guides'
+        }
+      />
 
       <LightboxModal
         items={lightboxState.items}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BRAND_INFO, type PortfolioItem } from '../data/siteData';
+import { type PortfolioItem } from '../data/siteData';
 import { resolveInitialContactContext } from '../utils/navigation';
 import { PageLayout } from '../components/PageLayout';
 import { PageHeader } from '../components/PageHeader';
@@ -23,7 +23,6 @@ export function ContactPage() {
         <>
           <PageHeader
             breadcrumbs={[{ label: 'تماس با ما' }]}
-            eyebrow={`ارتباط مستقیم و کارشناسی رایگان · ${BRAND_INFO.manager}`}
             title="تماس با گروه صنعتی ایران شرق"
             description="برای هماهنگی بازدید و کارشناسی رایگان در محل، استعلام قیمت انواع بالابرهای آسانسوری یا مشاوره طراحی دکوراسیون چوبی و MDF، مستقیماً تماس بگیرید یا فرم زیر را تکمیل کنید."
           />

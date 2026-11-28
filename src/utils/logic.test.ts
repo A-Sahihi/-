@@ -72,7 +72,13 @@ test('all 12 multi-page HTML files exist, have RTL fa attributes, unique SEO tit
 
     const html = fs.readFileSync(htmlPath, 'utf8');
     assert.match(html, /<html[^>]+lang="fa"[^>]+dir="rtl"/, `Missing fa RTL on ${route.file}`);
+    assert.match(html, /rel="icon"[^>]+favicon\.svg/, `Missing favicon on ${route.file}`);
+    assert.match(html, /rel="canonical"\s+href="https:\/\/a-sahihi\.github\.io\/-\//, `Missing canonical on ${route.file}`);
     assert.match(html, /property="og:title"/, `Missing og:title on ${route.file}`);
+    assert.match(html, /property="og:url"\s+content="https:\/\/a-sahihi\.github\.io\/-\//, `Missing og:url on ${route.file}`);
+    assert.match(html, /property="og:locale"\s+content="fa_IR"/, `Missing og:locale on ${route.file}`);
+    assert.match(html, /property="og:image"\s+content="https:\/\/a-sahihi\.github\.io\/-\/assets\/aistudio\//, `Missing og:image on ${route.file}`);
+    assert.match(html, /name="twitter:image"\s+content="https:\/\/a-sahihi\.github\.io\/-\/assets\/aistudio\//, `Missing twitter:image on ${route.file}`);
 
     const titleMatch = html.match(/<title>([^<]+)<\/title>/);
     assert.ok(titleMatch && titleMatch[1].trim().length > 10, `Missing title on ${route.file}`);
@@ -85,8 +91,8 @@ test('all 12 multi-page HTML files exist, have RTL fa attributes, unique SEO tit
 
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/s);
     assert.ok(
-      descMatch && descMatch[1].trim().length > 40,
-      `Missing meta description on ${route.file}`
+      descMatch && descMatch[1].trim().length >= 140 && descMatch[1].trim().length <= 160,
+      `Meta description on ${route.file} must be 140-160 chars (got ${descMatch?.[1].trim().length ?? 0})`
     );
     assert.equal(
       seenDescriptions.has(descMatch[1].trim()),
@@ -104,6 +110,9 @@ test('all 12 multi-page HTML files exist, have RTL fa attributes, unique SEO tit
       `Missing entry script file ${scriptMatch[1]} referenced by ${route.file}`
     );
   }
+
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/favicon.svg')), true);
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/404.html')), true);
 
   assert.equal(SITE_ROUTES.home.path, '/index.html');
   assert.equal(SITE_ROUTES.overview.path, '/home.html');
@@ -260,12 +269,16 @@ test('contact form validation catches empty/invalid fields and accepts Persian m
   assert.ok(summary.includes('EL-18'));
 });
 
-test('contact name uses Jamshidi only (zero Ali-Asghar) and all 3 uploaded phone numbers are present and valid', () => {
+test('contact name uses Jamshidi only (zero Ali-Asghar) and only the 3 verified phone numbers exist', () => {
   assert.equal(BRAND_INFO.manager, 'جمشیدی');
-  assert.equal(PHONE_NUMBERS.length, 3, 'Expected all 3 uploaded phone numbers');
+  assert.equal(PHONE_NUMBERS.length, 3, 'Expected exactly 3 verified phone numbers');
   assert.deepEqual(
     PHONE_NUMBERS.map((p) => p.number),
-    ['09123456789', '09351234567', '09901234567']
+    ['09195068613', '09358951889', '09200693716']
+  );
+  assert.deepEqual(
+    PHONE_NUMBERS.map((p) => p.tel),
+    ['+989195068613', '+989358951889', '+989200693716']
   );
 
   for (const entry of PHONE_NUMBERS) {
@@ -330,6 +343,18 @@ test('no unprofessional item counts or phone-line counts appear in HTML pages or
     '۳ شماره',
     'سه شماره',
     'مورد باقی‌مانده',
+    '09123456789',
+    '09351234567',
+    '09901234567',
+    '+989123456789',
+    '+989351234567',
+    '+989901234567',
+    'تابلو برق و مکانیزم',
+    'مسکونی و پانوراما',
+    'پانوراما دو',
+    'مکانیزم',
+    'process.env',
+    'GEMINI_API_KEY',
   ];
 
   for (const route of Object.values(SITE_ROUTES)) {

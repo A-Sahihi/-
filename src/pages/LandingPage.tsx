@@ -45,7 +45,10 @@ export function LandingPage() {
           <div className="w-full h-full rounded-2xl overflow-hidden bg-black">
             <img
               src={withBase(BRAND_INFO.logoSrc)}
-              alt=""
+              alt="لوگوی گروه صنعتی ایران شرق — بالابر آسانسوری و دکوراسیون داخلی"
+              width={1024}
+              height={1024}
+              loading="eager"
               decoding="async"
               fetchPriority="high"
               className="w-full h-full object-contain opacity-[0.88]"

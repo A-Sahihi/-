@@ -63,7 +63,7 @@ export function ProjectDetailPage() {
     if (descMeta) {
       descMeta.setAttribute(
         'content',
-        `${project.title} — ${project.description} اجرای مستقیم توسط ${BRAND_INFO.name} با کارشناسی رایگان.`
+        `${project.title} — اجرای مستقیم توسط ${BRAND_INFO.name} با کارشناسی رایگان.`
       );
     }
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -114,6 +114,8 @@ export function ProjectDetailPage() {
                         src={project.src}
                         alt={project.title}
                         loading="eager"
+                        width={1200}
+                        height={900}
                         className="w-full h-full object-contain"
                       />
                     </div>
@@ -162,10 +164,6 @@ export function ProjectDetailPage() {
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F5F5F5] leading-snug">
                       {project.title}
                     </h1>
-
-                    <p className="text-sm sm:text-base text-[#CCCCCC] leading-[1.9]">
-                      {project.description}
-                    </p>
                   </div>
 
                   {/* Clean Hairline Execution Checklist (No nested card box) */}
@@ -201,7 +199,7 @@ export function ProjectDetailPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <a
-                        href={`tel:${PHONE_NUMBERS[0].number}`}
+                        href={`tel:${PHONE_NUMBERS[0].tel}`}
                         className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-neutral-800 hover:border-neutral-700 bg-[#171717] text-[#F5F5F5] text-xs sm:text-sm font-medium transition-colors"
                       >
                         <Phone className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
@@ -278,22 +276,18 @@ export function ProjectDetailPage() {
                   <a
                     key={item.id}
                     href={buildProjectUrl(item.id)}
+                    aria-label={item.title}
                     className="group rounded-2xl border border-neutral-800 bg-[#0B0B0B] hover:border-neutral-700 overflow-hidden transition-colors"
                   >
                     <div className="aspect-[4/3] bg-black overflow-hidden">
                       <SafeImage
                         src={item.src}
                         alt={item.title}
+                        loading="lazy"
+                        width={800}
+                        height={600}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                       />
-                    </div>
-                    <div className="p-4 space-y-1">
-                      <span className="text-xs text-[#D4AF37]">
-                        {item.subCategoryLabel}
-                      </span>
-                      <h3 className="text-sm font-bold text-[#F5F5F5] group-hover:text-[#E5C76B] line-clamp-2 transition-colors">
-                        {item.title}
-                      </h3>
                     </div>
                   </a>
                 ))}

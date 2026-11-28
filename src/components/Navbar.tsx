@@ -77,6 +77,8 @@ export function Navbar({ activePage, onOpenPhoneModal }: NavbarProps) {
                 src={BRAND_INFO.logoSrc}
                 alt={`لوگو ${BRAND_INFO.name}`}
                 loading="eager"
+                width={36}
+                height={36}
                 className="w-full h-full object-cover object-top scale-125"
               />
             </div>
@@ -245,6 +247,8 @@ export function Navbar({ activePage, onOpenPhoneModal }: NavbarProps) {
                   <SafeImage
                     src={BRAND_INFO.logoSrc}
                     alt={`لوگو ${BRAND_INFO.name}`}
+                    width={32}
+                    height={32}
                     className="w-full h-full object-cover object-top scale-125"
                   />
                 </div>

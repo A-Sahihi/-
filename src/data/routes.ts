@@ -166,7 +166,7 @@ export const PRIMARY_NAV_ITEMS: NavItemConfig[] = [
       {
         id: 'portfolio-elevators',
         label: 'نمونه‌کارهای بالابر',
-        description: 'پانوراما، کارگاهی، معلول‌بر و تابلو فرمان',
+        description: 'مسکونی، کارگاهی، معلول‌بر و تابلو برق',
         href: SITE_ROUTES['portfolio-elevators'].path,
       },
       {

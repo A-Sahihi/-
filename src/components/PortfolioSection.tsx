@@ -148,7 +148,7 @@ export function PortfolioSection({
                   setSearchQuery(e.target.value);
                   setVisibleCount(INITIAL_VISIBLE_COUNT);
                 }}
-                placeholder="جست‌وجو (پانوراما، معلول‌بر، سقف، کمد)..."
+                placeholder="جست‌وجو (مسکونی، معلول‌بر، سقف، کمد)..."
                 className="w-full min-h-[44px] pr-10 pl-10 py-2.5 rounded-xl border border-neutral-800 bg-[#171717] text-sm text-[#F5F5F5] placeholder:text-neutral-500 focus:border-[#D4AF37] focus:outline-none transition-colors"
               />
               {searchQuery && (
@@ -236,12 +236,15 @@ export function PortfolioSection({
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
                     <a
                       href={buildProjectUrl(item.id)}
+                      aria-label={item.title}
                       className="block w-full h-full"
                     >
                       <SafeImage
                         src={item.src}
                         alt={item.title}
-                        loading={idx < 4 ? 'eager' : 'lazy'}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        width={800}
+                        height={600}
                         fallbackTitle={item.title}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                       />
@@ -254,26 +257,6 @@ export function PortfolioSection({
                     >
                       <Expand className="w-4 h-4" aria-hidden="true" />
                     </button>
-                  </div>
-
-                  <div className="p-4 flex-1 flex flex-col gap-1.5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-neutral-400">
-                      <span className="text-[#D4AF37] truncate">
-                        {item.subCategoryLabel}
-                      </span>
-                      <span
-                        dir="ltr"
-                        className="text-[11px] font-mono text-neutral-500 shrink-0"
-                      >
-                        {item.code}
-                      </span>
-                    </div>
-                    <h2 className="text-sm font-bold text-[#F5F5F5] group-hover:text-[#E5C76B] transition-colors leading-snug line-clamp-2">
-                      <a href={buildProjectUrl(item.id)}>{item.title}</a>
-                    </h2>
-                    <p className="text-xs text-[#CCCCCC] line-clamp-2 leading-relaxed pt-0.5">
-                      {item.description}
-                    </p>
                   </div>
                 </article>
               ))}

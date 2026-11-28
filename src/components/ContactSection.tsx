@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Copy,
   MessageSquare,
-  Phone,
   Send,
   Trash2,
   X,
@@ -19,7 +18,6 @@ import {
   type ContactValidationErrors,
   type SavedInquiry,
 } from '../utils/contactValidation';
-import { formatPhoneDisplay } from '../utils/persian';
 
 interface ContactSectionProps {
   referencedProject: PortfolioItem | null;
@@ -155,7 +153,7 @@ export function ContactSection({
     }
   };
 
-  const primaryPhone = PHONE_NUMBERS[0].number;
+  const primaryPhone = PHONE_NUMBERS[0].tel;
 
   return (
     <section id="contact" className="py-12 lg:py-16 bg-[#0B0B0B]">
@@ -174,146 +172,9 @@ export function ContactSection({
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Right Column: Direct Contact Numbers (Clean Hairline Rows, No Nested Boxes) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl border border-neutral-800 bg-[#171717] space-y-5">
-              <div className="space-y-1.5 pb-4 border-b border-neutral-800">
-                <p className="text-xs text-neutral-400">مدیریت و کارشناس ارشد اجرا</p>
-                <h3 className="text-xl font-bold text-[#F5F5F5]">
-                  {BRAND_INFO.manager}
-                </h3>
-                <p className="text-sm text-[#CCCCCC]">
-                  پاسخ‌گویی، مشاوره فنی و هماهنگی بازدید رایگان در محل
-                </p>
-              </div>
-
-              <div className="divide-y divide-neutral-800">
-                {PHONE_NUMBERS.map((phone) => {
-                  const isCopied = copiedId === phone.id;
-                  return (
-                    <div
-                      key={phone.id}
-                      className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
-                    >
-                      <div className="space-y-0.5 min-w-0">
-                        <span className="block text-xs text-neutral-400">
-                          {phone.label}
-                        </span>
-                        <a
-                          href={`tel:${phone.number}`}
-                          dir="ltr"
-                          className="inline-block text-base font-bold text-[#F5F5F5] hover:text-[#E5C76B] transition-colors tabular-persian tracking-wide"
-                        >
-                          {formatPhoneDisplay(phone.number)}
-                        </a>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => handleCopyText(phone.number, phone.id)}
-                          aria-label={`کپی ${phone.label}`}
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg border border-neutral-700 hover:border-[#D4AF37]/60 bg-[#0B0B0B] text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer"
-                        >
-                          {isCopied ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-[#E5C76B]" aria-hidden="true" />
-                              <span className="text-[#E5C76B]">کپی شد</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>کپی</span>
-                            </>
-                          )}
-                        </button>
-
-                        <a
-                          href={`tel:${phone.number}`}
-                          aria-label={`تماس با ${phone.label}`}
-                          className="btn-gold-gradient inline-flex items-center justify-center w-10 h-10 rounded-lg"
-                        >
-                          <Phone className="w-4 h-4" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <p className="pt-4 border-t border-neutral-800 text-xs leading-relaxed text-[#CCCCCC]">
-                فرم روبه‌رو متن درخواست شما را به‌صورت ساختاری آماده و ذخیره می‌کند تا با یک کلیک از طریق پیامک یا تماس مستقیم ارسال کنید.
-              </p>
-            </div>
-
-            {/* Locally Saved Inquiries History */}
-            {savedInquiries.length > 0 && (
-              <div className="p-6 rounded-2xl border border-neutral-800 bg-[#171717] space-y-4">
-                <h3 className="text-sm font-bold text-[#F5F5F5]">
-                  درخواست‌های ثبت‌شده شما
-                </h3>
-                <ul className="divide-y divide-neutral-800" data-testid="saved-inquiries-list">
-                  {savedInquiries.map((item) => {
-                    const summaryText = buildInquiryMessageText(item);
-                    const isCopied = copiedId === item.id;
-                    return (
-                      <li
-                        key={item.id}
-                        className="py-3.5 first:pt-0 last:pb-0 space-y-2"
-                      >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-[#F5F5F5]">
-                            {item.fullName} · {item.serviceType}
-                          </span>
-                          <span className="text-neutral-400 tabular-persian">
-                            ساعت {item.createdAtLabel}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#CCCCCC] line-clamp-2 leading-relaxed">
-                          {item.message}
-                        </p>
-                        <div className="flex items-center gap-2 pt-0.5">
-                          <button
-                            type="button"
-                            onClick={() => handleCopyText(summaryText, item.id)}
-                            className="inline-flex items-center gap-1 text-xs text-[#D4AF37] hover:text-[#E5C76B] font-medium cursor-pointer"
-                          >
-                            {isCopied ? (
-                              <>
-                                <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>متن کپی شد</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>کپی متن درخواست</span>
-                              </>
-                            )}
-                          </button>
-                          <span aria-hidden="true" className="text-neutral-700">
-                            ·
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteInquiry(item.id)}
-                            aria-label={`حذف درخواست ${item.fullName}`}
-                            className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-red-400 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>حذف</span>
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Left Column: Validated Consultation Form */}
-          <div className="lg:col-span-7">
+        <div className="max-w-3xl mx-auto space-y-6">
+          {/* Validated Consultation Form */}
+          <div>
             <div className="p-6 sm:p-8 rounded-2xl border border-neutral-800 bg-[#171717]">
               {submittedInquiry ? (
                 <div
@@ -558,6 +419,70 @@ export function ContactSection({
               )}
             </div>
           </div>
+
+          {/* Locally Saved Inquiries History */}
+          {savedInquiries.length > 0 && (
+            <div className="p-6 rounded-2xl border border-neutral-800 bg-[#171717] space-y-4">
+              <h3 className="text-sm font-bold text-[#F5F5F5]">
+                درخواست‌های ثبت‌شده شما
+              </h3>
+              <ul className="divide-y divide-neutral-800" data-testid="saved-inquiries-list">
+                {savedInquiries.map((item) => {
+                  const summaryText = buildInquiryMessageText(item);
+                  const isCopied = copiedId === item.id;
+                  return (
+                    <li
+                      key={item.id}
+                      className="py-3.5 first:pt-0 last:pb-0 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-[#F5F5F5]">
+                          {item.fullName} · {item.serviceType}
+                        </span>
+                        <span className="text-neutral-400 tabular-persian">
+                          ساعت {item.createdAtLabel}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#CCCCCC] line-clamp-2 leading-relaxed">
+                        {item.message}
+                      </p>
+                      <div className="flex items-center gap-2 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyText(summaryText, item.id)}
+                          className="inline-flex items-center gap-1 text-xs text-[#D4AF37] hover:text-[#E5C76B] font-medium cursor-pointer"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>متن کپی شد</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>کپی متن درخواست</span>
+                            </>
+                          )}
+                        </button>
+                        <span aria-hidden="true" className="text-neutral-700">
+                          ·
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteInquiry(item.id)}
+                          aria-label={`حذف درخواست ${item.fullName}`}
+                          className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-red-400 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>حذف</span>
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export function ElevatorsPage() {
             ]}
             eyebrow="واحد تخصصی بالابر و آسانسور"
             title="طراحی، ساخت و نصب انواع بالابرهای آسانسوری"
-            description="اجرای تخصصی بالابرهای مسکونی و پانوراما، راهکار ویژه منازل فاقد آسانسور، بالابرهای صنعتی و کارگاهی، معلول‌بر و پله‌پیما و مونتاژ تابلو فرمان‌های هوشمند اینورتردار."
+            description="اجرای تخصصی بالابرهای مسکونی، راهکار ویژه منازل فاقد آسانسور، بالابرهای صنعتی و کارگاهی، معلول‌بر و پله‌پیما و مونتاژ تابلو برق‌های هوشمند اینورتردار."
             actions={
               <a
                 href={SITE_ROUTES['portfolio-elevators'].path}
@@ -38,12 +38,12 @@ export function ElevatorsPage() {
                   زیرشاخه‌های اجرایی بالابر
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#F5F5F5] leading-snug">
-                  هر کاربری ساختمانی، طراحی و مکانیزم اختصاصی خود را دارد
+                  هر کاربری ساختمانی، طراحی اختصاصی خود را دارد
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {ELEVATOR_SUBTYPES.map((sub) => (
+                {ELEVATOR_SUBTYPES.map((sub, idx) => (
                   <article
                     key={sub.id}
                     className="rounded-2xl border border-neutral-800 bg-[#171717] overflow-hidden flex flex-col justify-between"
@@ -53,6 +53,9 @@ export function ElevatorsPage() {
                         <SafeImage
                           src={sub.sampleImage}
                           alt={sub.title}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          width={800}
+                          height={600}
                           className="w-full h-full object-cover"
                         />
                       </div>

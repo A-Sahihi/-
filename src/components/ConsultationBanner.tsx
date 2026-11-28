@@ -51,7 +51,7 @@ export function ConsultationBanner({
           ) : (
             primaryPhone && (
               <a
-                href={`tel:${primaryPhone.number}`}
+                href={`tel:${primaryPhone.tel}`}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5F5F5] hover:text-[#E5C76B] transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />

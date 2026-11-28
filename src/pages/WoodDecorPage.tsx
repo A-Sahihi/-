@@ -43,7 +43,7 @@ export function WoodDecorPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {WOOD_SUBTYPES.map((sub) => (
+                {WOOD_SUBTYPES.map((sub, idx) => (
                   <article
                     key={sub.id}
                     className="rounded-2xl border border-neutral-800 bg-[#171717] overflow-hidden flex flex-col justify-between"
@@ -53,6 +53,9 @@ export function WoodDecorPage() {
                         <SafeImage
                           src={sub.sampleImage}
                           alt={sub.title}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          width={800}
+                          height={600}
                           className="w-full h-full object-cover"
                         />
                       </div>

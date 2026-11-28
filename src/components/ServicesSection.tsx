@@ -40,7 +40,7 @@ export function ServicesSection({
 
         {/* Two Service Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {SERVICE_PILLARS.map((pillar) => {
+          {SERVICE_PILLARS.map((pillar, pillarIdx) => {
             const divisionHref =
               pillar.id === 'elevator'
                 ? SITE_ROUTES.elevators.path
@@ -66,6 +66,9 @@ export function ServicesSection({
                       <SafeImage
                         src={pillar.coverImage}
                         alt={pillar.title}
+                        loading={pillarIdx === 0 ? 'eager' : 'lazy'}
+                        width={800}
+                        height={600}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -78,6 +81,9 @@ export function ServicesSection({
                           <SafeImage
                             src={imgSrc}
                             alt={`${pillar.title} - نمای ${idx + 2}`}
+                            loading="lazy"
+                            width={400}
+                            height={300}
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -87,14 +93,6 @@ export function ServicesSection({
 
                   {/* Body Content */}
                   <div className="p-6 sm:p-8 space-y-4">
-                    <div className="flex items-center gap-2.5 text-xs sm:text-sm text-neutral-400">
-                      <span className="font-bold text-[#D4AF37] tabular-persian">
-                        {pillar.index}
-                      </span>
-                      <span aria-hidden="true">/</span>
-                      <span>{pillar.subtitle}</span>
-                    </div>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F5] leading-snug">
                       <a
                         href={divisionHref}

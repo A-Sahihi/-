@@ -7,6 +7,8 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
   fallbackTitle?: string;
 }
 
@@ -15,6 +17,8 @@ export function SafeImage({
   alt,
   className = '',
   loading = 'lazy',
+  width = 800,
+  height = 600,
   fallbackTitle,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -38,7 +42,10 @@ export function SafeImage({
     <img
       src={withBase(src)}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

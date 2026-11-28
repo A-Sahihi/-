@@ -97,7 +97,7 @@ export function PhoneModal({ isOpen, onClose }: PhoneModalProps) {
                     {phone.label}
                   </span>
                   <a
-                    href={`tel:${phone.number}`}
+                    href={`tel:${phone.tel}`}
                     dir="ltr"
                     className="inline-block text-lg font-bold text-[#F5F5F5] hover:text-[#E5C76B] transition-colors tabular-persian tracking-wide"
                   >
@@ -125,7 +125,7 @@ export function PhoneModal({ isOpen, onClose }: PhoneModalProps) {
                     )}
                   </button>
                   <a
-                    href={`tel:${phone.number}`}
+                    href={`tel:${phone.tel}`}
                     aria-label={`تماس مستقیم با ${phone.label}`}
                     className="btn-gold-gradient inline-flex items-center justify-center w-9 h-9 rounded-lg"
                   >

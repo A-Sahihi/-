@@ -85,6 +85,8 @@ export function PortfolioAllPage() {
                           src={ELEVATOR_PREVIEW[0]}
                           alt="نمونه‌کارهای بالابر و آسانسور"
                           loading="eager"
+                          width={800}
+                          height={600}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -94,6 +96,9 @@ export function PortfolioAllPage() {
                             <SafeImage
                               src={src}
                               alt={`نمونه بالابر ${idx + 2}`}
+                              loading="lazy"
+                              width={400}
+                              height={300}
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -109,7 +114,7 @@ export function PortfolioAllPage() {
                         نمونه‌کارهای بالابر و آسانسور
                       </h2>
                       <p className="text-sm text-[#CCCCCC] leading-[1.85]">
-                        مجموعه کامل تصاویر واقعی از بالابرهای مسکونی و پانوراما، منازل فاقد آسانسور، بالابرهای صنعتی و هیدرولیک، معلول‌بر پله‌پیما و تابلو برق‌های اینورتردار.
+                        مجموعه کامل تصاویر واقعی از بالابرهای مسکونی، منازل فاقد آسانسور، بالابرهای صنعتی و هیدرولیک، معلول‌بر پله‌پیما و تابلو برق‌های اینورتردار.
                       </p>
 
                       {/* Clean Inline Sub-Category Deep Links */}
@@ -146,7 +151,9 @@ export function PortfolioAllPage() {
                         <SafeImage
                           src={WOOD_PREVIEW[0]}
                           alt="نمونه‌کارهای دکوراسیون چوبی و MDF"
-                          loading="eager"
+                          loading="lazy"
+                          width={800}
+                          height={600}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -156,6 +163,9 @@ export function PortfolioAllPage() {
                             <SafeImage
                               src={src}
                               alt={`نمونه دکوراسیون چوبی ${idx + 2}`}
+                              loading="lazy"
+                              width={400}
+                              height={300}
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -208,7 +218,7 @@ export function PortfolioAllPage() {
                       جست‌وجوی سریع در میان پروژه‌ها
                     </h2>
                     <p className="text-xs sm:text-sm text-[#CCCCCC]">
-                      عبارت مورد نظر مانند «پانوراما»، «معلول‌بر»، «اینورتر»، «سقف» یا «کابینت» را وارد کنید.
+                      عبارت مورد نظر مانند «مسکونی»، «معلول‌بر»، «اینورتر»، «سقف» یا «کابینت» را وارد کنید.
                     </p>
                   </div>
 
@@ -266,11 +276,15 @@ export function PortfolioAllPage() {
                             <div className="relative aspect-[4/3] bg-black overflow-hidden">
                               <a
                                 href={buildProjectUrl(item.id)}
+                                aria-label={item.title}
                                 className="block w-full h-full"
                               >
                                 <SafeImage
                                   src={item.src}
                                   alt={item.title}
+                                  loading="lazy"
+                                  width={800}
+                                  height={600}
                                   className="w-full h-full object-cover"
                                 />
                               </a>
@@ -282,14 +296,6 @@ export function PortfolioAllPage() {
                               >
                                 <Expand className="w-4 h-4" aria-hidden="true" />
                               </button>
-                            </div>
-                            <div className="p-4 space-y-1">
-                              <span className="text-xs text-[#D4AF37]">
-                                {item.subCategoryLabel}
-                              </span>
-                              <h3 className="text-sm font-bold text-[#F5F5F5] group-hover:text-[#E5C76B] line-clamp-2 transition-colors">
-                                <a href={buildProjectUrl(item.id)}>{item.title}</a>
-                              </h3>
                             </div>
                           </article>
                         ))}
